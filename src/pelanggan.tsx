@@ -16,6 +16,10 @@ export type Menu = (typeof daftarMenu)[number];
 type Isi = Record<string, number>;
 let keranjang: Isi = {};
 try { keranjang = JSON.parse(localStorage.getItem("keranjang") || "{}"); } catch { /* kosong */ }
+// buang isi lama yang menunya sudah habis atau dihapus, supaya angka di tombol tidak salah
+keranjang = Object.fromEntries(
+  Object.entries(keranjang).filter(([id]) => daftarMenu.some((m) => m.id === Number(id) && m.stok)),
+);
 const pendengar = new Set<() => void>();
 export const useKeranjang = () =>
   useSyncExternalStore(
@@ -27,6 +31,11 @@ export function aturJumlah(id: number, n: number) {
   if (q) v[id] = q; else delete v[id];
   keranjang = v;
   try { localStorage.setItem("keranjang", JSON.stringify(v)); } catch { /* diblokir */ }
+  pendengar.forEach((f) => f());
+}
+function kosongkanKeranjang() {
+  keranjang = {};
+  try { localStorage.removeItem("keranjang"); } catch { /* diblokir */ }
   pendengar.forEach((f) => f());
 }
 const useIsi = () => {
@@ -107,6 +116,7 @@ export function Checkout() {
       "Setelah membayar, saya akan mengirim screenshot bukti transfer di chat ini.",
     ].join("\n");
     window.location.href = `https://wa.me/${WA}?text=${encodeURIComponent(teks)}`;
+    kosongkanKeranjang(); // keranjang jadi 0 setelah diarahkan ke WhatsApp
   };
   return (
     <section className="halaman">
