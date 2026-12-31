@@ -240,7 +240,7 @@ function Peta({ alamat }: { alamat: string }) {
   return (
     <div className="peta">
       <iframe
-        title="Peta lokasi Good Bites"
+        title="Peta lokasi Good Bite"
         loading="lazy"
         src={`https://maps.google.com/maps?q=${encodeURIComponent(alamat)}&z=18&output=embed`}
       />
@@ -290,7 +290,7 @@ function Footer({ alamat }: { alamat: string }) {
           </p>
         </div>
       </div>
-      <p className="hak">© 2026 Good Bites. All rights reserved.</p>
+      <p className="hak">© 2026 Good Bite. All rights reserved.</p>
       <svg
         className="ombak"
         viewBox="0 0 1200 80"
@@ -309,7 +309,7 @@ function Header() {
     <header>
       <Link to="/" className="brand">
         <img src="/images/logo.png" alt="" />
-        Good Bites
+        Good Bite
       </Link>
       <nav>
         <NavLink to="/order">Order</NavLink>
@@ -366,7 +366,7 @@ const info = [
   [
     History,
     "Awal cerita",
-    "Good Bites berawal dari toko jajanan rumahan di Kayu Manis yang menyajikan risol, macaroni schotel, dan bomboloni untuk warga sekitar. Semakin dikenal, pesanan di jam sibuk semakin banyak.",
+    "Good Bite berawal dari toko jajanan rumahan di Kayu Manis yang menyajikan risol, macaroni schotel, dan bomboloni untuk warga sekitar. Semakin dikenal, pesanan di jam sibuk semakin banyak.",
   ],
   [
     ShoppingBag,
@@ -735,7 +735,7 @@ function Home() {
       <section id="about" className="tint">
         <h2>About Us</h2>
         <p className="lead">
-          Good Bites adalah toko makanan dan jajanan yang menjual langsung
+          Good Bite adalah toko makanan dan jajanan yang menjual langsung
           kepada pelanggan, dengan semboyan Tasty, Clean & Affordable: enak,
           bersih, dan terjangkau.
         </p>
