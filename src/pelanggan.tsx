@@ -92,7 +92,7 @@ export function Checkout() {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     const teks = [
-      "Halo Good Bites, saya mau pesan.", "",
+      "Halo Good Bite, saya mau pesan.", "",
       `Nama: ${f.nama}`,
       `Telepon: ${f.telepon}`,
       `Cara menerima: ${metode}`,
